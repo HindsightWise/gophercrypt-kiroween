@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run RFC 1436 Property-Based Tests on Save",
+  "description": "Executes unittest + property-based round-trip suite whenever src/ files change.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["src/**/*.py", "tests/**/*.py"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "python3 -m unittest discover -s tests -p 'test_*.py' -v"
+  }
+}
